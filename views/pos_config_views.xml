@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend POS Configuration Form View to add prevent_merge field -->
+    <record id="pos_config_view_form_prevent_merge" model="ir.ui.view">
+        <field name="name">pos.config.form.prevent.merge</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='other_devices']" position="after">
+                <setting id="prevent_merge_setting" 
+                         string="Prevent Line Merging" 
+                         help="Always create new order lines instead of merging quantities">
+                    <field name="prevent_merge"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
