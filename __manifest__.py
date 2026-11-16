@@ -1,24 +1,17 @@
-# -*- coding: utf-8 -*-
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
 {
     'name': 'POS Prevent Merge',
-    'version': '19.0.1.0.0',
+    'version': '20.0.2.0.0',
     'category': 'Sales/Point of Sale',
-    'summary': 'Prevent automatic merging of order lines in POS',
+    'summary': 'Prevent automatic merging of order lines in POS (Global, by Category, or per Product)',
     'description': """
-POS Prevent Merge
-=================
-This module allows you to configure a POS register to prevent order lines from being
-automatically merged.
-
-When enabled on a POS configuration, every time a cashier scans or clicks a product,
-it will always create a new order line instead of incrementing the quantity
-of an existing line.
-
-Configuration:
-- Go to Point of Sale > Configuration > Point of Sale
-- Enable "Prevent Line Merging" option
+POS Prevent Merge (Odoo 20)
+===========================
+Configure your POS register to prevent order lines from being automatically merged:
+- Global Mode: Never merge any order lines on the POS terminal.
+- Category Mode: Only prevent merging for specific POS Product Categories.
+- Product Mode: Prevent merging per individual product via a checkbox on the Product form.
     """,
     'author': 'Odoo Community',
     'website': 'https://www.odoo.com',
@@ -26,6 +19,7 @@ Configuration:
     'depends': ['point_of_sale'],
     'data': [
         'views/pos_config_views.xml',
+        'views/product_views.xml',
     ],
     'assets': {
         'point_of_sale._assets_pos': [

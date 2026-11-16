@@ -1,16 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Extend POS Configuration Form View to add prevent_merge field -->
+    <!-- Extend POS Configuration Form View -->
     <record id="pos_config_view_form_prevent_merge" model="ir.ui.view">
         <field name="name">pos.config.form.prevent.merge</field>
         <field name="model">pos.config</field>
         <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//setting[@id='other_devices']" position="after">
-                <setting id="prevent_merge_setting" 
-                         string="Prevent Line Merging" 
-                         help="Always create new order lines instead of merging quantities">
+                <setting id="prevent_merge_setting"
+                         string="Prevent Line Merging"
+                         help="Create new order lines instead of merging quantities">
                     <field name="prevent_merge"/>
+                    <div class="content-group mt16" invisible="not prevent_merge">
+                        <div class="row">
+                            <label for="prevent_merge_mode" class="col-lg-4 o_light_label"/>
+                            <field name="prevent_merge_mode"/>
+                        </div>
+                        <div class="row mt8" invisible="prevent_merge_mode != 'categories'">
+                            <label for="prevent_merge_pos_categ_ids" class="col-lg-4 o_light_label"/>
+                            <field name="prevent_merge_pos_categ_ids"
+                                   widget="many2many_tags"
+                                   required="prevent_merge and prevent_merge_mode == 'categories'"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Global POS Settings View (Point of Sale -> Configuration -> Settings) -->
+    <record id="res_config_settings_view_form_prevent_merge" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.prevent.merge</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_interface_section']" position="inside">
+                <setting string="Prevent Line Merging"
+                         help="Create new order lines instead of merging quantities">
+                    <field name="pos_prevent_merge"/>
+                    <div class="content-group mt16" invisible="not pos_prevent_merge">
+                        <div class="row">
+                            <label for="pos_prevent_merge_mode" class="col-lg-4 o_light_label"/>
+                            <field name="pos_prevent_merge_mode"/>
+                        </div>
+                        <div class="row mt8" invisible="pos_prevent_merge_mode != 'categories'">
+                            <label for="pos_prevent_merge_pos_categ_ids" class="col-lg-4 o_light_label"/>
+                            <field name="pos_prevent_merge_pos_categ_ids"
+                                   widget="many2many_tags"
+                                   required="pos_prevent_merge and pos_prevent_merge_mode == 'categories'"/>
+                        </div>
+                    </div>
                 </setting>
             </xpath>
         </field>
